@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Smart Energy Usage Tracker</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <script>window.API_BASE_URL = "http://localhost:4000/api";</script>
+</head>
+<body>
+  <div class="page-bg">
+    <div class="container">
+      <h1>Smart Energy Usage Tracker</h1>
+
+      <!-- LOGIN -->
+      <div id="authBox" class="auth-box">
+        <input id="householdId" placeholder="Household ID (e.g., home-1)" />
+        <input id="password" placeholder="Password" type="password" />
+        <button id="loginBtn" class="btn-primary">Login</button>
+        <div id="loginMsg" class="login-msg" aria-live="polite"></div>
+      </div>
+
+      <!-- FILTERS (show after login) -->
+      <div id="controls" class="controls hidden">
+        <div class="control-row">
+          <label>From:
+            <input id="from" type="date" />
+          </label>
+
+          <label>To:
+            <input id="to" type="date" />
+          </label>
+
+          <label>Category:
+            <select id="categoryFilter">
+              <option value="All">All</option>
+              <option value="kitchen">kitchen</option>
+              <option value="climate">climate</option>
+              <option value="entertainment">entertainment</option>
+              <option value="laundry">laundry</option>
+              <option value="workstation">workstation</option>
+              <option value="network">network</option>
+            </select>
+          </label>
+
+          <button id="applyBtn" class="btn-primary">Apply Filters</button>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div id="tableWrap" class="table-wrap hidden">
+        <table id="applianceTable" class="appliance-table">
+          <thead>
+            <tr>
+              <th>Appliance</th>
+              <th>Category</th>
+              <th>Energy Used (kWh)</th>
+              <th>Cost (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="applianceBody"></tbody>
+        </table>
+      </div>
+
+      <!-- ALERT BOX -->
+      <div id="alerts" class="alerts" role="status" aria-live="polite" style="display:none;">
+        <strong>Unusual Consumption Alerts:</strong>
+        <div id="alertsText"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
